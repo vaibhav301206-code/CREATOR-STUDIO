@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CREATOR STUDIO — Create without limits</title>
+<style>
+:root{--bg:#080b14;--panel:#101626;--panel2:#151e31;--line:#253149;--text:#f4f6ff;--muted:#98a4bc;--purple:#8b5cf6;--blue:#4f8cff;--green:#42d392}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% -10%,#1d1740 0,transparent 35%),var(--bg);color:var(--text);font:14px Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b2540;color:var(--text);border-radius:10px;padding:10px 13px;font-weight:650}button:hover{border-color:#8b5cf6}button.primary{background:linear-gradient(110deg,#7548e8,#477cf4);border:0}button.ghost{background:transparent}button:disabled{opacity:.4;cursor:not-allowed}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#0b1020dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(15px)}
+.brand{font-size:17px;font-weight:900;letter-spacing:.08em}.brand span{color:#a78bfa}.header-right{display:flex;gap:10px;align-items:center}.pill{padding:7px 10px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:12px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:20px 13px;background:#0b1020}.nav-label{color:#66738e;font-size:10px;font-weight:800;letter-spacing:.14em;margin:18px 10px 8px}.nav{display:flex;gap:11px;align-items:center;padding:11px 12px;color:#b8c3d8;border-radius:10px;margin:3px 0;cursor:pointer}.nav.active,.nav:hover{background:#1a2140;color:white}.nav b{font-size:15px;width:20px;text-align:center}.aside-bottom{position:sticky;top:85vh;margin-top:38px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#111a2c}.main{padding:24px;max-width:1500px;width:100%;margin:auto}.page-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:22px}.eyebrow{color:#a78bfa;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.16em}.page-head h1{font-size:27px;margin:5px 0}.sub{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:linear-gradient(145deg,#121a2b,#0f1523);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}.card h3{margin:0 0 7px;font-size:15px}.muted{color:var(--muted)}.stat{font-size:25px;font-weight:850;margin-top:10px}.drop{border:1px dashed #536486;background:#111a2c;border-radius:14px;padding:25px;text-align:center}.drop strong{display:block;font-size:15px;margin:8px}.drop input{max-width:100%;color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:15px}.preview{background:#05070d;border:1px solid var(--line);border-radius:13px;min-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.preview video{max-width:100%;max-height:520px}.placeholder{color:#65718a;text-align:center;padding:25px}.control-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{color:#aeb9cf;font-size:12px}.field input,.field select,.field textarea{width:100%;background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:10px;color:white;min-width:0}.field textarea{min-height:80px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.timeline{height:72px;background:#0a1020;border:1px solid var(--line);border-radius:10px;position:relative;margin-top:10px;overflow:hidden}.track{height:28px;margin:8px;background:linear-gradient(90deg,#6045b8,#3868b5);border-radius:5px;opacity:.85}.track.audio{height:14px;background:repeating-linear-gradient(90deg,#2d9b80 0 4px,#173e42 4px 8px);margin-top:0}.range{width:100%;accent-color:#8b5cf6}.caption-preview{position:absolute;bottom:12%;left:5%;right:5%;text-align:center;font-size:clamp(16px,3vw,30px);font-weight:900;text-shadow:0 2px 8px #000,2px 2px #000;pointer-events:none}.caption-preview span{background:#0009;padding:4px 8px;border-radius:5px}.result{background:#0b1220;border:1px solid var(--line);padding:12px;border-radius:10px;margin-top:10px}.result p{line-height:1.5;margin:0 0 10px}.tag{display:inline-block;background:#252043;color:#c8b7ff;border-radius:6px;padding:4px 7px;font-size:11px;margin:3px 3px 0 0}.hidden{display:none!important}.notice{font-size:12px;color:#f5c979;line-height:1.5}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.price{font-size:28px;font-weight:900;margin:12px 0}.feature{color:#c0cbe0;line-height:1.9}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202b42;border:1px solid #536486;padding:11px 16px;border-radius:10px;z-index:20;display:none}.badge{font-size:11px;color:#9fe8c5;background:#123328;border-radius:99px;padding:5px 8px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;position:sticky;top:68px;z-index:4}.nav-label,.aside-bottom{display:none}.nav{white-space:nowrap;margin:0;padding:10px}.main{padding:16px}.span-8,.span-4,.span-6{grid-column:span 12}.workspace{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header{padding:0 12px}.header-right .pill{display:none}.page-head{align-items:flex-start;flex-direction:column}.preview{min-height:280px}.plans{grid-template-columns:1fr}.main{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand">CREATOR <span>STUDIO</span></div><div class="header-right"><span class="pill" id="accountStatus">Not signed in</span><button id="accountButton" onclick="openAuthModal()">Sign in</button><button class="primary" onclick="showPage('pricing')">Upgrade plan</button></div></header>
+<div class="layout">
+<aside>
+ <div class="nav active" data-page="dashboard" onclick="showPage('dashboard')"><b>⌂</b> Dashboard</div>
+ <div class="nav" data-page="editor" onclick="showPage('editor')"><b>▣</b> Video editor</div>
+ <div class="nav" data-page="captions" onclick="showPage('captions')"><b>✦</b> AI captions</div>
+ <div class="nav" data-page="sound" onclick="showPage('sound')"><b>♫</b> Sound design</div>
+ <div class="nav" data-page="projects" onclick="showPage('projects')"><b>▤</b> Projects</div>
+ <div class="nav" data-page="pricing" onclick="showPage('pricing')"><b>◇</b> Plans & billing</div>
+ <div class="aside-bottom"><div class="eyebrow">Creator tip</div><p class="muted" style="font-size:12px;line-height:1.5">Start with a strong hook in the first 2 seconds. Keep captions readable and sound effects intentional.</p></div>
+</aside>
+<main class="main">
+<section id="dashboard" class="page">
+ <div class="page-head"><div><div class="eyebrow">Your creative workspace</div><h1>Make something people remember.</h1><p class="sub">Edit videos, style captions and shape your sound — all in one place.</p></div><button class="primary" onclick="showPage('editor')">＋ New project</button></div>
+ <div class="grid">
+  <div class="card span-4"><div class="muted">Workspace</div><div class="stat">Ready to create</div><p class="muted">Your files stay in this browser session.</p></div>
+  <div class="card span-4"><div class="muted">Editing tools</div><div class="stat">4 modules</div><p class="muted">Video · Captions · Sound · Projects</p></div>
+  <div class="card span-4"><div class="muted">Export</div><div class="stat">WebM</div><p class="muted">Browser-based preview export</p></div>
+  <div class="card span-8"><h3>Start creating</h3><p class="muted">Upload a clip to trim it, add an animated-style caption overlay and record an edited preview.</p><div class="control-row"><button class="primary" onclick="showPage('editor')">Open video editor</button><button onclick="showPage('captions')">Generate captions</button><button onclick="showPage('sound')">Explore sound design</button></div></div>
+  <div class="card span-4"><h3>What’s available now</h3><p class="feature">✓ Local video upload & preview<br>✓ Trim points & aspect framing<br>✓ Caption copy & style overlay<br>✓ Sound-effect mixer controls<br>✓ WebM preview export</p><p class="notice">AI transcription, live trend feeds, cloud projects and paid subscriptions need backend/API connections.</p></div>
+ </div>
+</section>
+<section id="editor" class="page hidden">
+ <div class="page-head"><div><div class="eyebrow">Studio / Editor</div><h1>Video editor</h1><p class="sub">Upload a clip, make quick adjustments and export a browser-rendered preview.</p></div><span class="badge">Local processing</span></div>
+ <div class="workspace">
+  <div class="card"><div class="preview" id="preview"><div class="placeholder">▣<br><strong>Upload a video to begin</strong><br><small>MP4, WebM or MOV supported by your browser</small></div></div>
+   <div class="control-row"><button onclick="video.play()">▶ Play</button><button onclick="video.pause()">Ⅱ Pause</button><button onclick="video.currentTime=0">↺ Restart</button><span class="muted" id="timeLabel">00:00 / 00:00</span></div>
+   <div class="field"><label>Trim start: <span id="startVal">0.0</span>s</label><input id="trimStart" class="range" type="range" min="0" max="0" step=".1" value="0"></div>
+   <div class="field"><label>Trim end: <span id="endVal">0.0</span>s</label><input id="trimEnd" class="range" type="range" min="0" max="0" step=".1" value="0"></div>
+   <div class="timeline"><div class="track"></div><div class="track audio"></div></div>
+   <div class="control-row"><button class="primary" id="exportBtn" onclick="exportClip()" disabled>Export preview clip</button><button onclick="downloadOriginal()" id="downloadBtn" disabled>Download original</button></div>
+   <p class="notice">Export uses your browser's MediaRecorder and may output WebM. It records the video preview with the caption overlay; compatibility depends on browser and device.</p>
+  </div>
+  <div class="card"><h3>Quick adjustments</h3>
+   <div class="field"><label>Aspect ratio</label><select id="aspect" onchange="setAspect()"><option value="9/16">9:16 · Reels / Shorts</option><option value="16/9">16:9 · YouTube</option><option value="1/1">1:1 · Square</option></select></div>
+   <div class="field"><label>Playback speed</label><select id="speed" onchange="if(video)video.playbackRate=+this.value"><option value="1">1× Normal</option><option value=".75">0.75×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></div>
+   <div class="field"><label>Brightness <span id="brightVal">100%</span></label><input id="brightness" type="range" min="50" max="150" value="100" oninput="applyFilters()"></div>
+   <div class="field"><label>Contrast <span id="contrastVal">100%</span></label><input id="contrast" type="range" min="50" max="150" value="100" oninput="applyFilters()"></div>
+   <div class="field"><label>Overlay text</label><input id="overlayText" placeholder="Type your hook or caption" oninput="updateOverlay()"></div>
+   <div class="field"><label>Caption style</label><select id="captionStyle" onchange="updateOverlay()"><option value="bold">Bold highlight</option><option value="clean">Clean white</option><option value="boxed">Boxed subtitle</option></select></div>
+   <div class="field"><label>Overlay size</label><input id="overlaySize" type="range" min="14" max="42" value="26" oninput="updateOverlay()"></div>
+  </div>
+ </div>
+</section>
+<section id="captions" class="page hidden">
+ <div class="page-head"><div><div class="eyebrow">AI content assistant</div><h1>Caption & hook studio</h1><p class="sub">Create platform-ready caption ideas and hashtag sets.</p></div></div>
+ <div class="grid">
+  <div class="card span-6"><h3>Describe your video</h3><div class="field"><label>Topic or video summary</label><textarea id="topic" placeholder="Example: A creator explains 3 habits that helped them build a business..."></textarea></div>
+   <div class="two"><div class="field"><label>Platform</label><select id="platform"><option>Instagram Reels</option><option>YouTube Shorts</option><option>TikTok</option><option>LinkedIn</option></select></div><div class="field"><label>Tone</label><select id="tone"><option>Engaging</option><option>Funny</option><option>Professional</option><option>Motivational</option><option>Curious</option><option>Educational</option></select></div></div>
+   <div class="field"><label>Language</label><select id="language"><option>English</option><option>Hindi</option><option>Hinglish</option></select></div>
+   <button class="primary" onclick="generateCaptions()">✦ Generate caption ideas</button>
+   <p class="notice">These are locally generated writing suggestions, not live trend rankings or AI API output. Connect an AI and trend-data service for real-time results.</p>
+  </div>
+  <div class="card span-6"><h3>Your caption ideas</h3><div id="captionResults" class="muted">Your generated captions will appear here.</div></div>
+ </div>
+</section>
+<section id="sound" class="page hidden">
+ <div class="page-head"><div><div class="eyebrow">Audio workspace</div><h1>Sound design</h1><p class="sub">Preview simple generated sound cues and manage your audio mix.</p></div></div>
+ <div class="grid">
+  <div class="card span-8"><h3>Sound effects library</h3><p class="muted">These are synthesized preview cues created in your browser — not commercial sample packs.</p>
+   <div class="grid" style="grid-template-columns:repeat(2,1fr);margin-top:12px">
+    <div class="card"><b>Whoosh</b><p class="muted">Fast transition sweep</p><button onclick="playSfx('whoosh')">▶ Preview</button></div>
+    <div class="card"><b>Impact</b><p class="muted">Short low punch</p><button onclick="playSfx('impact')">▶ Preview</button></div>
+    <div class="card"><b>Riser</b><p class="muted">Build-up sweep</p><button onclick="playSfx('riser')">▶ Preview</button></div>
+    <div class="card"><b>Click</b><p class="muted">UI / emphasis click</p><button onclick="playSfx('click')">▶ Preview</button></div>
+   </div>
+  </div>
+  <div class="card span-4"><h3>Audio mixer</h3><div class="field"><label>Original video audio <span id="origVal">100%</span></label><input type="range" min="0" max="150" value="100" oninput="document.getElementById('origVal').textContent=this.value+'%'"></div><div class="field"><label>Music level <span id="musicVal">30%</span></label><input type="range" min="0" max="100" value="30" oninput="document.getElementById('musicVal').textContent=this.value+'%'"></div><div class="field"><label>Sound effects level <span id="sfxVal">80%</span></label><input type="range" min="0" max="100" value="80" oninput="document.getElementById('sfxVal').textContent=this.value+'%'"></div><p class="notice">Mixer controls are interface controls in this MVP. Full multi-track audio mixing and export require a dedicated media-processing pipeline.</p></div>
+ </div>
+</section>
+<section id="projects" class="page hidden">
+ <div class="page-head"><div><div class="eyebrow">Workspace</div><h1>Projects</h1><p class="sub">Recent projects saved in this browser session.</p></div><button class="primary" onclick="showPage('editor')">＋ New project</button></div>
+ <div class="card"><h3>Current session</h3><div id="projectInfo" class="muted">No video loaded yet. Upload a video in the editor to start a project.</div></div>
+</section>
+<section id="pricing" class="page hidden">
+ <div class="page-head"><div><div class="eyebrow">Plans & billing</div><h1>Choose your creator plan</h1><p class="sub">Pricing preview. Payments are not connected yet.</p></div></div>
+ <div class="plans">
+  <div class="card"><h3>Free</h3><div class="price">₹0</div><p class="muted">For trying the studio.</p><div class="feature">✓ Local video preview<br>✓ Basic caption ideas<br>✓ Basic sound cues<br>✓ Manual editing controls</div><button style="width:100%;margin-top:15px" disabled>Current demo plan</button></div>
+  <div class="card" style="border-color:#8b5cf6"><span class="badge">POPULAR</span><h3 style="margin-top:12px">Pro</h3><div class="price">₹299<span class="muted" style="font-size:13px"> / month</span></div><p class="muted">For consistent creators.</p><div class="feature">✓ Premium caption styles<br>✓ Higher processing limits<br>✓ No watermark exports<br>✓ Expanded sound library</div><button class="primary" style="width:100%;margin-top:15px" onclick="toast('Payment gateway setup required before accepting payments.')">Choose Pro</button></div>
+  <div class="card"><h3>Business</h3><div class="price">₹599<span class="muted" style="font-size:13px"> / month</span></div><p class="muted">For teams and studios.</p><div class="feature">✓ Pro features<br>✓ Team workspace<br>✓ Shared brand presets<br>✓ Priority processing</div><button style="width:100%;margin-top:15px" onclick="toast('Payment gateway setup required before accepting payments.')">Choose Business</button></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h3>Payment integration checklist</h3><p class="muted">To accept real payments, connect a backend, create a Razorpay account, configure plan IDs, verify payment signatures server-side and handle subscription webhooks. Never expose secret keys in browser code.</p><a href="https://razorpay.com/" target="_blank" rel="noopener" style="color:#b9a4ff">Visit Razorpay ↗</a></div>
+</section>
+</main></div><div class="toast" id="toast"></div>
+<div class="auth-backdrop hidden" id="authBackdrop" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+ <div class="auth-panel">
+  <div class="auth-top"><div><div class="eyebrow">CREATOR STUDIO ACCOUNT</div><h2 id="authTitle">Welcome back</h2></div><button class="ghost" onclick="closeAuthModal()" aria-label="Close">✕</button></div>
+  <p class="muted" id="authIntro">Sign in or create an account to get started.</p>
+  <div class="field" id="emailField"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+  <div class="field" id="passwordField"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+  <p class="auth-message" id="authMessage" aria-live="polite"></p>
+  <button class="primary auth-submit" id="authSubmit" onclick="submitAuth()">Sign in</button>
+  <div class="auth-links"><button class="ghost" id="authModeButton" onclick="setAuthMode('signup')">Create account</button><button class="ghost" onclick="setAuthMode('reset')">Forgot password?</button></div>
+  <button class="ghost hidden" id="signOutButton" onclick="signOutUser()">Sign out</button>
+  <p class="notice">Email confirmation may be required. Your password is handled by Supabase Authentication.</p>
+ </div>
+</div>
+<style>
+.auth-backdrop{position:fixed;inset:0;background:#02040bdc;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(8px)}
+.auth-backdrop.hidden{display:none!important}.auth-panel{width:min(100%,430px);background:#101626;border:1px solid #35415d;border-radius:18px;padding:22px;box-shadow:0 24px 80px #0009}.auth-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.auth-top h2{margin:6px 0 0;font-size:23px}.auth-submit{width:100%;margin-top:8px}.auth-links{display:flex;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}.auth-links button{padding:8px 4px;color:#c7b7ff}.auth-message{min-height:20px;color:#f5c979;font-size:12px;line-height:1.5}.auth-message.success{color:#7ee2b5}
+@media(max-width:560px){.auth-panel{padding:18px}.header-right{gap:6px}.header-right button{padding:8px 9px;font-size:12px}}
+</style>
+
+<script>
+let video=null,videoUrl=null,videoFile=null,toastTimer;
+const $=id=>document.getElementById(id);
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',2800)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(name).classList.remove('hidden');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));window.scrollTo(0,0)}
+function setAspect(){if(video){let a=$('aspect').value;video.style.aspectRatio=a;video.style.objectFit='contain';}}
+function applyFilters(){if(!video)return;let b=$('brightness').value,c=$('contrast').value;video.style.filter=`brightness(${b}%) contrast(${c}%)`;$('brightVal').textContent=b+'%';$('contrastVal').textContent=c+'%'}
+function updateOverlay(){let t=$('overlayText').value,el=document.querySelector('.caption-preview');if(!el){el=document.createElement('div');el.className='caption-preview';$('preview').appendChild(el)}el.innerHTML=t?'<span>'+escapeHtml(t)+'</span>':'';el.style.fontSize=$('overlaySize').value+'px';el.style.background=$('captionStyle').value==='boxed'?'#0008':'transparent';el.style.color=$('captionStyle').value==='clean'?'#fff':'#ffe66d';}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function loadVideo(file){if(!file)return;if(!file.type.startsWith('video/')){toast('Please choose a video file.');return}if(videoUrl)URL.revokeObjectURL(videoUrl);videoFile=file;videoUrl=URL.createObjectURL(file);$('preview').innerHTML='<video id="video" playsinline controls></video><div class="caption-preview"></div>';video=$('video');video.src=videoUrl;video.onloadedmetadata=()=>{let d=video.duration;$('trimStart').max=d;$('trimEnd').max=d;$('trimEnd').value=d;$('trimEnd').step='.1';$('startVal').textContent='0.0';$('endVal').textContent=d.toFixed(1);$('exportBtn').disabled=false;$('downloadBtn').disabled=false;setAspect();updateOverlay();$('projectInfo').innerHTML='<b>'+escapeHtml(file.name)+'</b><br>'+d.toFixed(1)+' seconds · '+(file.size/1048576).toFixed(1)+' MB';};video.ontimeupdate=()=>{$('timeLabel').textContent=fmt(video.currentTime)+' / '+fmt(video.duration||0);if(video.currentTime>=+$('trimEnd').value&& !video.paused){video.pause()}};applyFilters();toast('Video loaded successfully.') }
+function fmt(s){return Math.floor(s/60).toString().padStart(2,'0')+':'+Math.floor(s%60).toString().padStart(2,'0')}
+$('trimStart').addEventListener('input',e=>{$('startVal').textContent=(+e.target.value).toFixed(1);if(video&&video.currentTime<+e.target.value)video.currentTime=+e.target.value});
+$('trimEnd').addEventListener('input',e=>{$('endVal').textContent=(+e.target.value).toFixed(1)});
+function downloadOriginal(){if(!videoUrl)return;let a=document.createElement('a');a.href=videoUrl;a.download=videoFile.name;a.click()}
+async function exportClip(){if(!video||!video.captureStream||!window.MediaRecorder){toast('Your browser does not support browser-based recording.');return}
+ let start=+$('trimStart').value,end=+$('trimEnd').value;if(end<=start){toast('Trim end must be after trim start.');return}
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');let w=video.videoWidth,h=video.videoHeight;let ratio=$('aspect').value.split('/').map(Number);let target=ratio[0]/ratio[1];if(w/h>target)w=h*target;else h=w/target;canvas.width=Math.round(w);canvas.height=Math.round(h);
+ let stream=canvas.captureStream(30);let chunks=[];let rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});
+ rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='creator-studio-export.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Export ready. Note: this preview export may not include original audio on all browsers.')};
+ let draw=()=>{if(video&&video.readyState>=2){ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);let sw=video.videoWidth,sh=video.videoHeight,sr=sw/sh,tr=canvas.width/canvas.height,sx=0,sy=0,sw2=sw,sh2=sh;if(sr>tr){sw2=sh*tr;sx=(sw-sw2)/2}else{sh2=sw/tr;sy=(sh-sh2)/2}ctx.filter=video.style.filter||'none';ctx.drawImage(video,sx,sy,sw2,sh2,0,0,canvas.width,canvas.height);ctx.filter='none';let txt=$('overlayText').value;if(txt){ctx.font='bold '+Math.round(canvas.width*(+$('overlaySize').value/500))+'px Arial';ctx.textAlign='center';ctx.textBaseline='bottom';ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.fillStyle=$('captionStyle').value==='clean'?'#fff':'#ffe66d';ctx.strokeText(txt,canvas.width/2,canvas.height*.88,canvas.width*.9);ctx.fillText(txt,canvas.width/2,canvas.height*.88,canvas.width*.9)}}if(!rec || rec.state!=='recording')return;requestAnimationFrame(draw)};
+ video.pause();video.currentTime=start;await new Promise(resolve=>video.onseeked=resolve);rec.start();video.play();draw();let stopCheck=setInterval(()=>{if(video.currentTime>=end||video.ended){clearInterval(stopCheck);video.pause();rec.stop();stream.getTracks().forEach(t=>t.stop())}},80);toast('Recording your edited preview…')}
+function generateCaptions(){let topic=$('topic').value.trim();if(!topic){toast('Describe your video topic first.');return}let tone=$('tone').value,plat=$('platform').value,lang=$('language').value;let hooks={
+'Engaging':['Wait… this is the part most people miss.','Here’s something you need to know about this.','You might be doing this the hard way.'],
+'Funny':['I thought this would be easy. I was very wrong. 😂','Nobody warned me about this part.','Tell me I’m not the only one.'],
+'Professional':['A practical insight worth applying today.','Here are the key takeaways from this.','A smarter approach starts with understanding this.'],
+'Motivational':['Small steps. Consistent effort. Bigger results.','Your future is shaped by what you do today.','Keep showing up. The work compounds.'],
+'Curious':['What happens when you try this?','The reason behind this might surprise you.','Have you ever wondered why this works?'],
+'Educational':['Let’s break this down in simple terms.','3 things to understand about this topic.','Here’s the simple explanation you need.']};
+let h=hooks[tone]||hooks.Engaging;let tags=topic.toLowerCase().match(/[a-z0-9]+/g)||[];let clean=[...new Set(tags.filter(x=>x.length>3))].slice(0,3);let hashtags=['#'+clean.map(x=>x[0].toUpperCase()+x.slice(1)).join(' #'),'#ContentCreator #LearnSomething #CreatorStudio'];let ideas=[h[0]+' '+topic+'.',h[1]+' '+topic+'.',h[2]+' Save this for later.'];if(lang==='Hindi')ideas=['इस बात को समझना ज़रूरी है: '+topic,'छोटी शुरुआत, बड़ा बदलाव। '+topic,'क्या आपने कभी इस बारे में सोचा है? '+topic];if(lang==='Hinglish')ideas=['Ek minute — '+topic+' ka ye part miss mat karna!','Aaj kuch naya seekhte hain: '+topic,'Ye tip save kar lo. '+topic];$('captionResults').innerHTML=ideas.map((x,i)=>`<div class="result"><p><b>Option ${i+1}</b><br>${escapeHtml(x)}</p><div>${hashtags[i%2].split(' ').map(t=>'<span class="tag">'+escapeHtml(t)+'</span>').join('')}</div><div class="control-row"><button onclick="copyText(${JSON.stringify(x+' '+hashtags[i%2])})">Copy caption</button></div></div>`).join('')+'<p class="notice">Platform: '+escapeHtml(plat)+'. Suggestions are generated from templates and your topic; verify hashtags and current trends before posting.</p>'}
+function copyText(t){navigator.clipboard?.writeText(t).then(()=>toast('Copied to clipboard.')).catch(()=>toast('Clipboard access unavailable.'))}
+let audioCtx;function playSfx(type){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();let now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.connect(gain);gain.connect(audioCtx.destination);if(type==='whoosh'||type==='riser'){osc.type='sawtooth';osc.frequency.setValueAtTime(type==='riser'?140:900,now);osc.frequency.exponentialRampToValueAtTime(type==='riser'?1000:100,now+.65);gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.18,now+.08);gain.gain.exponentialRampToValueAtTime(.0001,now+.7);osc.start(now);osc.stop(now+.72)}else{osc.type=type==='impact'?'triangle':'square';osc.frequency.setValueAtTime(type==='impact'?95:900,now);gain.gain.setValueAtTime(.2,now);gain.gain.exponentialRampToValueAtTime(.0001,now+(type==='impact'?.28:.06));osc.start(now);osc.stop(now+(type==='impact'?.3:.08))}toast('Playing '+type+' preview.')}catch(e){toast('Audio preview is unavailable in this browser.')}}
+const drop=document.createElement('input');drop.type='file';drop.accept='video/*';drop.hidden=true;drop.onchange=()=>loadVideo(drop.files[0]);document.body.appendChild(drop);
+document.querySelectorAll('.drop').forEach(d=>d.addEventListener('click',()=>drop.click()));
+document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();let f=e.dataTransfer.files[0];if(f)loadVideo(f)});
+document.querySelector('.nav[data-page="editor"]').addEventListener('click',()=>{if(!video){let d=document.createElement('div');d.className='drop';d.innerHTML='<div style="font-size:28px">⇧</div><strong>Drop a video here or choose a file</strong><p class="muted">Your video is processed locally in this browser.</p><input type="file" accept="video/*" onclick="event.stopPropagation()" onchange="loadVideo(this.files[0])">';$('preview').replaceChildren(d);d.addEventListener('click',e=>{if(e.target.tagName!=='INPUT')drop.click()})}});
+
+</script>
+<!-- Supabase JS client must load outside the app script. The publishable key is safe for browser use. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://mbirxpnvukynhageodwf.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nVZn7gXFRU_seWncMNuWtw_6OeB_9so";
+let authMode = 'login';
+let currentAuthUser = null;
+
+function setAuthMessage(message, success=false){
+ const el=document.getElementById('authMessage');
+ el.textContent=message; el.classList.toggle('success',success);
+}
+function setAuthMode(mode){
+ authMode=mode;
+ const title=document.getElementById('authTitle');
+ const intro=document.getElementById('authIntro');
+ const submit=document.getElementById('authSubmit');
+ const modeButton=document.getElementById('authModeButton');
+ const password=document.getElementById('passwordField');
+ document.getElementById('signOutButton').classList.add('hidden');
+ password.classList.toggle('hidden',mode==='reset');
+ document.getElementById('emailField').classList.toggle('hidden',mode==='update');
+ document.querySelector('#passwordField label').textContent=mode==='update'?'New password':'Password';
+ document.getElementById('authPassword').placeholder=mode==='update'?'Choose a new password':'At least 6 characters';
+ if(mode==='signup'){title.textContent='Create your account';intro.textContent='Sign up with your email and a password.';submit.textContent='Create account';modeButton.textContent='Back to sign in';modeButton.onclick=()=>setAuthMode('login')}
+ else if(mode==='reset'){title.textContent='Reset your password';intro.textContent='We will email you a secure password reset link.';submit.textContent='Send reset link';modeButton.textContent='Back to sign in';modeButton.onclick=()=>setAuthMode('login')}
+ else if(mode==='update'){title.textContent='Choose a new password';intro.textContent='Set a new password for your CREATOR STUDIO account.';submit.textContent='Update password';modeButton.textContent='';modeButton.classList.add('hidden')}
+ else {title.textContent=currentAuthUser?'Your account':'Welcome back';intro.textContent=currentAuthUser?('Signed in as '+currentAuthUser.email):'Sign in or create an account to get started.';submit.textContent='Sign in';modeButton.textContent='Create account';modeButton.onclick=()=>setAuthMode('signup');document.getElementById('signOutButton').classList.toggle('hidden',!currentAuthUser)}
+ if(mode!=='update')modeButton.classList.remove('hidden');
+ submit.classList.remove('hidden');
+ setAuthMessage('');
+}
+function openAuthModal(){document.getElementById('authBackdrop').classList.remove('hidden');setAuthMode(currentAuthUser?'login':'login');if(currentAuthUser){document.getElementById('authPassword').classList.add('hidden');document.getElementById('authSubmit').classList.add('hidden');document.getElementById('authModeButton').classList.add('hidden');document.querySelector('.auth-links button:last-child').classList.add('hidden');document.getElementById('signOutButton').classList.remove('hidden')}else{document.getElementById('authPassword').classList.remove('hidden');document.getElementById('authSubmit').classList.remove('hidden');document.getElementById('authModeButton').classList.remove('hidden');document.querySelector('.auth-links button:last-child').classList.remove('hidden')}}
+function closeAuthModal(){document.getElementById('authBackdrop').classList.add('hidden')}
+function updateAccountUI(user){currentAuthUser=user||null;const status=document.getElementById('accountStatus');const button=document.getElementById('accountButton');if(user){status.textContent=user.email;button.textContent='Account'}else{status.textContent='Not signed in';button.textContent='Sign in'}}
+async function submitAuth(){
+ const client=window.creatorStudioSupabase;
+ if(!client){setAuthMessage('Authentication service did not load. Refresh and try again.');return}
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email){setAuthMessage('Enter your email address.');return}
+ const btn=document.getElementById('authSubmit');btn.disabled=true;
+ try{
+  let result;
+  if(authMode==='update'){
+   if(password.length<6){setAuthMessage('Use a password with at least 6 characters.');return}
+   result=await client.auth.updateUser({password});
+   if(result.error)throw result.error;
+   setAuthMessage('Your password has been updated. You can continue using your account.',true);
+   document.getElementById('authPassword').value='';
+   setTimeout(closeAuthModal,1200);
+  } else if(authMode==='signup'){
+   if(password.length<6){setAuthMessage('Use a password with at least 6 characters.');return}
+   result=await client.auth.signUp({email,password,options:{emailRedirectTo:window.location.origin}});
+   if(result.error)throw result.error;
+   setAuthMessage(result.data.session?'Account created and signed in.':'Account created. Check your email to confirm your address.',true);
+   if(result.data.user && result.data.session){updateAccountUI(result.data.user);setTimeout(closeAuthModal,1200)}
+  } else if(authMode==='reset'){
+   result=await client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin});
+   if(result.error)throw result.error;
+   setAuthMessage('If an account exists for this email, a password reset link has been sent.',true);
+  } else {
+   result=await client.auth.signInWithPassword({email,password});
+   if(result.error)throw result.error;
+   updateAccountUI(result.data.user);setAuthMessage('You are signed in.',true);setTimeout(closeAuthModal,800);
+  }
+ }catch(error){setAuthMessage(error.message||'Authentication failed. Please try again.')}finally{btn.disabled=false}
+}
+async function signOutUser(){const {error}=await window.creatorStudioSupabase.auth.signOut();if(error){setAuthMessage(error.message);return}updateAccountUI(null);setAuthMode('login');setAuthMessage('You have signed out.',true);document.getElementById('authPassword').value='';}
+(async function initCreatorStudioAuth(){
+ try{
+  if(!window.supabase?.createClient){console.error('Supabase library failed to load');return}
+  window.creatorStudioSupabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  const {data,error}=await window.creatorStudioSupabase.auth.getSession();
+  if(error)throw error;
+  updateAccountUI(data.session?.user||null);
+  window.creatorStudioSupabase.auth.onAuthStateChange((event,session)=>{
+   updateAccountUI(session?.user||null);
+   if(event==='PASSWORD_RECOVERY'){openAuthModal();setAuthMode('update');setAuthMessage('Reset link verified. Choose a new password.',true)}
+  });
+  const params=new URLSearchParams(window.location.search);
+  if(params.get('type')==='recovery' || params.get('reset')==='1'){openAuthModal();setAuthMode('update');setAuthMessage('Choose a new password to finish resetting your account.',true)}
+  console.log('CREATOR STUDIO: Supabase auth initialized');
+ }catch(error){console.error('Supabase initialization error:',error)}
+})();
+</script>
+</body></html>
