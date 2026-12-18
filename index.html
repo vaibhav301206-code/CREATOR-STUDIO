@@ -86,8 +86,36 @@ header{height:68px;display:flex;align-items:center;justify-content:space-between
  </div>
 </section>
 <section id="projects" class="page hidden">
- <div class="page-head"><div><div class="eyebrow">Workspace</div><h1>Projects</h1><p class="sub">Recent projects saved in this browser session.</p></div><button class="primary" onclick="showPage('editor')">＋ New project</button></div>
- <div class="card"><h3>Current session</h3><div id="projectInfo" class="muted">No video loaded yet. Upload a video in the editor to start a project.</div></div>
+ <div class="page-head">
+  <div>
+   <div class="eyebrow">Cloud workspace</div>
+   <h1>My Projects</h1>
+   <p class="sub">Save and access your projects from any device.</p>
+  </div>
+  <button class="primary" onclick="showPage('editor')">＋ New project</button>
+ </div>
+
+ <div class="card">
+  <h3>Save current project</h3>
+  <div class="field">
+   <label>Project name</label>
+   <input id="cloudProjectName" placeholder="My first video project">
+  </div>
+  <button class="primary" onclick="saveCloudProject()">
+   Save to cloud
+  </button>
+  <p class="notice" id="cloudSaveStatus"></p>
+ </div>
+
+ <div class="card" style="margin-top:15px">
+  <div class="control-row" style="justify-content:space-between">
+   <h3>Saved projects</h3>
+   <button onclick="loadCloudProjects()">↻ Refresh</button>
+  </div>
+  <div id="cloudProjectList" class="muted">
+   Sign in to view your cloud projects.
+  </div>
+ </div>
 </section>
 <section id="pricing" class="page hidden">
  <div class="page-head"><div><div class="eyebrow">Plans & billing</div><h1>Choose your creator plan</h1><p class="sub">Pricing preview. Payments are not connected yet.</p></div></div>
@@ -241,4 +269,199 @@ async function signOutUser(){const {error}=await window.creatorStudioSupabase.au
  }catch(error){console.error('Supabase initialization error:',error)}
 })();
 </script>
+ <script>
+const STORAGE_BUCKET = 'creator-projects';
+
+async function saveCloudProject() {
+ const client = window.creatorStudioSupabase;
+ const status = document.getElementById('cloudSaveStatus');
+
+ if (!client) {
+  toast('Supabase is not connected.');
+  return;
+ }
+
+ if (!currentAuthUser) {
+  toast('Please sign in first.');
+  openAuthModal();
+  return;
+ }
+
+ if (!videoFile) {
+  toast('Upload a video in the editor first.');
+  return;
+ }
+
+ const name = document.getElementById('cloudProjectName').value.trim()
+  || videoFile.name;
+
+ status.textContent = 'Uploading video...';
+
+ try {
+  const {data: userData, error: userError} =
+   await client.auth.getUser();
+
+  if (userError) throw userError;
+
+  const user = userData.user;
+  const safeName = videoFile.name.replace(/[^a-zA-Z0-9._-]/g, '_');
+  const filePath = user.id + '/' + crypto.randomUUID() + '-' + safeName;
+
+  const {error: uploadError} = await client.storage
+   .from(STORAGE_BUCKET)
+   .upload(filePath, videoFile, {
+    contentType: videoFile.type,
+    upsert: false
+   });
+
+  if (uploadError) throw uploadError;
+
+  const projectData = {
+   file_path: filePath,
+   file_name: videoFile.name,
+   file_size: videoFile.size,
+   duration: video.duration,
+   trim_start: Number($('trimStart').value),
+   trim_end: Number($('trimEnd').value),
+   aspect: $('aspect').value,
+   overlay_text: $('overlayText').value,
+   caption_style: $('captionStyle').value
+  };
+
+  const {error: saveError} = await client
+   .from('projects')
+   .insert({
+    user_id: user.id,
+    project_name: name,
+    project_data: projectData
+   });
+
+  if (saveError) {
+   await client.storage.from(STORAGE_BUCKET).remove([filePath]);
+   throw saveError;
+  }
+
+  status.textContent = 'Project saved successfully!';
+  toast('Project saved to cloud!');
+  await loadCloudProjects();
+
+ } catch (error) {
+  console.error(error);
+  status.textContent = 'Save failed: ' + error.message;
+ }
+}
+
+async function loadCloudProjects() {
+ const client = window.creatorStudioSupabase;
+ const list = document.getElementById('cloudProjectList');
+
+ if (!client || !currentAuthUser) {
+  list.textContent = 'Please sign in to view projects.';
+  return;
+ }
+
+ list.textContent = 'Loading projects...';
+
+ try {
+  const {data, error} = await client
+   .from('projects')
+   .select('*')
+   .order('created_at', {ascending: false});
+
+  if (error) throw error;
+
+  list.replaceChildren();
+
+  if (!data.length) {
+   list.textContent = 'No saved projects yet.';
+   return;
+  }
+
+  data.forEach(project => {
+   const card = document.createElement('div');
+   card.className = 'result';
+
+   const title = document.createElement('b');
+   title.textContent = project.project_name;
+
+   const details = document.createElement('p');
+   details.className = 'muted';
+   details.textContent =
+    project.project_data.file_name || 'Saved project';
+
+   const open = document.createElement('button');
+   open.textContent = 'Open project';
+   open.className = 'primary';
+   open.onclick = () => openCloudProject(project);
+
+   card.append(title, details, open);
+   list.appendChild(card);
+  });
+
+ } catch (error) {
+  console.error(error);
+  list.textContent = 'Could not load projects: ' + error.message;
+ }
+}
+
+async function openCloudProject(project) {
+ const client = window.creatorStudioSupabase;
+
+ try {
+  toast('Downloading project video...');
+
+  const path = project.project_data.file_path;
+
+  const {data, error} = await client.storage
+   .from(STORAGE_BUCKET)
+   .download(path);
+
+  if (error) throw error;
+
+  const file = new File(
+   [data],
+   project.project_data.file_name || 'project-video.mp4',
+   {type: data.type || 'video/mp4'}
+  );
+
+  loadVideo(file);
+
+  $('cloudProjectName').value = project.project_name;
+
+  setTimeout(() => {
+   $('trimStart').value = project.project_data.trim_start ?? 0;
+   $('trimEnd').value = project.project_data.trim_end ?? video.duration;
+   $('startVal').textContent = Number($('trimStart').value).toFixed(1);
+   $('endVal').textContent = Number($('trimEnd').value).toFixed(1);
+   $('aspect').value = project.project_data.aspect || '9/16';
+   $('overlayText').value = project.project_data.overlay_text || '';
+   $('captionStyle').value = project.project_data.caption_style || 'bold';
+   setAspect();
+   updateOverlay();
+  }, 400);
+
+  showPage('editor');
+  toast('Project opened successfully!');
+
+ } catch (error) {
+  console.error(error);
+  toast('Could not open project: ' + error.message);
+ }
+}
+
+window.addEventListener('load', () => {
+ if (currentAuthUser) loadCloudProjects();
+});
+
+if (window.creatorStudioSupabase) {
+ window.creatorStudioSupabase.auth.onAuthStateChange((event, session) => {
+  if (session?.user) {
+   setTimeout(loadCloudProjects, 0);
+  } else {
+   const list = document.getElementById('cloudProjectList');
+   if (list) list.textContent = 'Please sign in to view projects.';
+  }
+ });
+}
+ </script>
 </body></html>
