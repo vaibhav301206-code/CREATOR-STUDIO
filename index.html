@@ -333,13 +333,205 @@ function fmt(s){return Math.floor(s/60).toString().padStart(2,'0')+':'+Math.floo
 $('trimStart').addEventListener('input',e=>{$('startVal').textContent=(+e.target.value).toFixed(1);if(video&&video.currentTime<+e.target.value)video.currentTime=+e.target.value});
 $('trimEnd').addEventListener('input',e=>{$('endVal').textContent=(+e.target.value).toFixed(1)});
 function downloadOriginal(){if(!videoUrl)return;let a=document.createElement('a');a.href=videoUrl;a.download=videoFile.name;a.click()}
-async function exportClip(){if(!video||!video.captureStream||!window.MediaRecorder){toast('Your browser does not support browser-based recording.');return}
- let start=+$('trimStart').value,end=+$('trimEnd').value;if(end<=start){toast('Trim end must be after trim start.');return}
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');let w=video.videoWidth,h=video.videoHeight;let ratio=$('aspect').value.split('/').map(Number);let target=ratio[0]/ratio[1];if(w/h>target)w=h*target;else h=w/target;canvas.width=Math.round(w);canvas.height=Math.round(h);
- let stream=canvas.captureStream(30);let chunks=[];let rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm'});
- rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{let blob=new Blob(chunks,{type:'video/webm'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='creator-studio-export.webm';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Export ready. Note: this preview export may not include original audio on all browsers.')};
- let draw=()=>{if(video&&video.readyState>=2){ctx.fillStyle='#000';ctx.fillRect(0,0,canvas.width,canvas.height);let sw=video.videoWidth,sh=video.videoHeight,sr=sw/sh,tr=canvas.width/canvas.height,sx=0,sy=0,sw2=sw,sh2=sh;if(sr>tr){sw2=sh*tr;sx=(sw-sw2)/2}else{sh2=sw/tr;sy=(sh-sh2)/2}ctx.filter=video.style.filter||'none';ctx.drawImage(video,sx,sy,sw2,sh2,0,0,canvas.width,canvas.height);ctx.filter='none';let txt=$('overlayText').value;if(txt){ctx.font='bold '+Math.round(canvas.width*(+$('overlaySize').value/500))+'px Arial';ctx.textAlign='center';ctx.textBaseline='bottom';ctx.lineWidth=4;ctx.strokeStyle='#000';ctx.fillStyle=$('captionStyle').value==='clean'?'#fff':'#ffe66d';ctx.strokeText(txt,canvas.width/2,canvas.height*.88,canvas.width*.9);ctx.fillText(txt,canvas.width/2,canvas.height*.88,canvas.width*.9)}}if(!rec || rec.state!=='recording')return;requestAnimationFrame(draw)};
- video.pause();video.currentTime=start;await new Promise(resolve=>video.onseeked=resolve);rec.start();video.play();draw();let stopCheck=setInterval(()=>{if(video.currentTime>=end||video.ended){clearInterval(stopCheck);video.pause();rec.stop();stream.getTracks().forEach(t=>t.stop())}},80);toast('Recording your edited preview…')}
+ 
+async function exportClip() {
+  if (!video || !video.captureStream || !window.MediaRecorder) {
+    toast('Your browser does not support browser-based recording.');
+    return;
+  }
+
+  const start = +$('trimStart').value;
+  const end = +$('trimEnd').value;
+
+  if (end <= start) {
+    toast('Trim end must be after trim start.');
+    return;
+  }
+
+  if (video.readyState < 2) {
+    toast('Please wait for the video to load.');
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+
+  let w = video.videoWidth;
+  let h = video.videoHeight;
+
+  const ratio = $('aspect').value.split('/').map(Number);
+  const target = ratio[0] / ratio[1];
+
+  if (w / h > target) w = h * target;
+  else h = w / target;
+
+  canvas.width = Math.round(w);
+  canvas.height = Math.round(h);
+
+  const stream = canvas.captureStream(30);
+  const chunks = [];
+
+  const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
+    ? 'video/webm;codecs=vp9'
+    : 'video/webm';
+
+  let recorder;
+
+  try {
+    recorder = new MediaRecorder(stream, { mimeType });
+  } catch (error) {
+    stream.getTracks().forEach(track => track.stop());
+    toast('Unable to start video export.');
+    return;
+  }
+
+  const previousTime = video.currentTime;
+  const wasPaused = video.paused;
+
+  let animationId;
+  let stopCheck;
+  let finished = false;
+
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+
+    clearInterval(stopCheck);
+    cancelAnimationFrame(animationId);
+
+    if (recorder.state !== 'inactive') recorder.stop();
+
+    stream.getTracks().forEach(track => track.stop());
+    video.pause();
+  };
+
+  recorder.ondataavailable = event => {
+    if (event.data.size) chunks.push(event.data);
+  };
+
+  recorder.onerror = () => {
+    finish();
+    toast('Export recording failed.');
+  };
+
+  recorder.onstop = () => {
+    if (!chunks.length) {
+      toast('No video was recorded.');
+      return;
+    }
+
+    const blob = new Blob(chunks, { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'creator-studio-export.webm';
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+    toast('Export completed successfully.');
+  };
+
+  const draw = () => {
+    if (video.readyState >= 2) {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const sw = video.videoWidth;
+      const sh = video.videoHeight;
+
+      const sr = sw / sh;
+      const tr = canvas.width / canvas.height;
+
+      let sx = 0, sy = 0, sw2 = sw, sh2 = sh;
+
+      if (sr > tr) {
+        sw2 = sh * tr;
+        sx = (sw - sw2) / 2;
+      } else {
+        sh2 = sw / tr;
+        sy = (sh - sh2) / 2;
+      }
+
+      ctx.filter = video.style.filter || 'none';
+
+      ctx.drawImage(
+        video, sx, sy, sw2, sh2,
+        0, 0, canvas.width, canvas.height
+      );
+
+      ctx.filter = 'none';
+
+      const txt = $('overlayText').value;
+
+      if (txt) {
+        ctx.font = 'bold ' +
+          Math.round(canvas.width * (+$('overlaySize').value / 500)) +
+          'px Arial';
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#000';
+        ctx.fillStyle =
+          $('captionStyle').value === 'clean' ? '#fff' : '#ffe66d';
+
+        ctx.strokeText(txt, canvas.width / 2, canvas.height * .88, canvas.width * .9);
+        ctx.fillText(txt, canvas.width / 2, canvas.height * .88, canvas.width * .9);
+      }
+    }
+
+    if (recorder.state === 'recording') {
+      animationId = requestAnimationFrame(draw);
+    }
+  };
+
+  try {
+    video.pause();
+    video.currentTime = start;
+
+    await new Promise((resolve, reject) => {
+      const timeout = setTimeout(
+        () => reject(new Error('Video seeking timed out.')),
+        15000
+      );
+
+      video.onseeked = () => {
+        clearTimeout(timeout);
+        video.onseeked = null;
+        resolve();
+      };
+
+      video.onerror = () => {
+        clearTimeout(timeout);
+        reject(new Error('Video could not be loaded.'));
+      };
+    });
+
+    recorder.start();
+    await video.play();
+
+    draw();
+
+    stopCheck = setInterval(() => {
+      if (video.currentTime >= end || video.ended) {
+        finish();
+      }
+    }, 80);
+
+    toast('Exporting your edited video...');
+
+  } catch (error) {
+    finish();
+
+    if (wasPaused) {
+      video.pause();
+    }
+
+    toast('Export error: ' + error.message);
+  }
+}
 function generateCaptions(){let topic=$('topic').value.trim();if(!topic){toast('Describe your video topic first.');return}let tone=$('tone').value,plat=$('platform').value,lang=$('language').value;let hooks={
 'Engaging':['Wait… this is the part most people miss.','Here’s something you need to know about this.','You might be doing this the hard way.'],
 'Funny':['I thought this would be easy. I was very wrong. 😂','Nobody warned me about this part.','Tell me I’m not the only one.'],
