@@ -134,5 +134,21 @@ const drop=document.createElement('input');drop.type='file';drop.accept='video/*
 document.querySelectorAll('.drop').forEach(d=>d.addEventListener('click',()=>drop.click()));
 document.addEventListener('dragover',e=>e.preventDefault());document.addEventListener('drop',e=>{e.preventDefault();let f=e.dataTransfer.files[0];if(f)loadVideo(f)});
 document.querySelector('.nav[data-page="editor"]').addEventListener('click',()=>{if(!video){let d=document.createElement('div');d.className='drop';d.innerHTML='<div style="font-size:28px">⇧</div><strong>Drop a video here or choose a file</strong><p class="muted">Your video is processed locally in this browser.</p><input type="file" accept="video/*" onclick="event.stopPropagation()" onchange="loadVideo(this.files[0])">';$('preview').replaceChildren(d);d.addEventListener('click',e=>{if(e.target.tagName!=='INPUT')drop.click()})}});
+
+<!-- Supabase connection for CREATOR STUDIO -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = "https://mbirxpnvukynhageodwf.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_nVZn7gXFRU_seWncMNuWtw_6OeB_9so";
+
+  window.creatorStudioSupabase =
+    window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+  console.log("CREATOR STUDIO: Supabase connected");
+</script>
+ 
 </script>
 </body></html>
