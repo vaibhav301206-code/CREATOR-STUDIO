@@ -12,6 +12,72 @@ header{height:68px;display:flex;align-items:center;justify-content:space-between
 .layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100vh - 68px)}aside{border-right:1px solid var(--line);padding:20px 13px;background:#0b1020}.nav-label{color:#66738e;font-size:10px;font-weight:800;letter-spacing:.14em;margin:18px 10px 8px}.nav{display:flex;gap:11px;align-items:center;padding:11px 12px;color:#b8c3d8;border-radius:10px;margin:3px 0;cursor:pointer}.nav.active,.nav:hover{background:#1a2140;color:white}.nav b{font-size:15px;width:20px;text-align:center}.aside-bottom{position:sticky;top:85vh;margin-top:38px;padding:13px;border:1px solid var(--line);border-radius:13px;background:#111a2c}.main{padding:24px;max-width:1500px;width:100%;margin:auto}.page-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:22px}.eyebrow{color:#a78bfa;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.16em}.page-head h1{font-size:27px;margin:5px 0}.sub{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:15px}.card{background:linear-gradient(145deg,#121a2b,#0f1523);border:1px solid var(--line);border-radius:16px;padding:17px;min-width:0}.span-8{grid-column:span 8}.span-4{grid-column:span 4}.span-6{grid-column:span 6}.span-12{grid-column:span 12}.card h3{margin:0 0 7px;font-size:15px}.muted{color:var(--muted)}.stat{font-size:25px;font-weight:850;margin-top:10px}.drop{border:1px dashed #536486;background:#111a2c;border-radius:14px;padding:25px;text-align:center}.drop strong{display:block;font-size:15px;margin:8px}.drop input{max-width:100%;color:var(--muted)}.workspace{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(260px,.8fr);gap:15px}.preview{background:#05070d;border:1px solid var(--line);border-radius:13px;min-height:360px;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.preview video{max-width:100%;max-height:520px}.placeholder{color:#65718a;text-align:center;padding:25px}.control-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{color:#aeb9cf;font-size:12px}.field input,.field select,.field textarea{width:100%;background:#0b1220;border:1px solid var(--line);border-radius:9px;padding:10px;color:white;min-width:0}.field textarea{min-height:80px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.timeline{height:72px;background:#0a1020;border:1px solid var(--line);border-radius:10px;position:relative;margin-top:10px;overflow:hidden}.track{height:28px;margin:8px;background:linear-gradient(90deg,#6045b8,#3868b5);border-radius:5px;opacity:.85}.track.audio{height:14px;background:repeating-linear-gradient(90deg,#2d9b80 0 4px,#173e42 4px 8px);margin-top:0}.range{width:100%;accent-color:#8b5cf6}.caption-preview{position:absolute;bottom:12%;left:5%;right:5%;text-align:center;font-size:clamp(16px,3vw,30px);font-weight:900;text-shadow:0 2px 8px #000,2px 2px #000;pointer-events:none}.caption-preview span{background:#0009;padding:4px 8px;border-radius:5px}.result{background:#0b1220;border:1px solid var(--line);padding:12px;border-radius:10px;margin-top:10px}.result p{line-height:1.5;margin:0 0 10px}.tag{display:inline-block;background:#252043;color:#c8b7ff;border-radius:6px;padding:4px 7px;font-size:11px;margin:3px 3px 0 0}.hidden{display:none!important}.notice{font-size:12px;color:#f5c979;line-height:1.5}.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.price{font-size:28px;font-weight:900;margin:12px 0}.feature{color:#c0cbe0;line-height:1.9}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#202b42;border:1px solid #536486;padding:11px 16px;border-radius:10px;z-index:20;display:none}.badge{font-size:11px;color:#9fe8c5;background:#123328;border-radius:99px;padding:5px 8px}
 @media(max-width:900px){.layout{grid-template-columns:1fr}aside{display:flex;overflow:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;position:sticky;top:68px;z-index:4}.nav-label,.aside-bottom{display:none}.nav{white-space:nowrap;margin:0;padding:10px}.main{padding:16px}.span-8,.span-4,.span-6{grid-column:span 12}.workspace{grid-template-columns:1fr}.plans{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){header{padding:0 12px}.header-right .pill{display:none}.page-head{align-items:flex-start;flex-direction:column}.preview{min-height:280px}.plans{grid-template-columns:1fr}.main{padding:12px}}
+.upload-panel {
+  margin-bottom: 18px;
+}
+
+.upload-zone {
+  border: 2px dashed #536486;
+  background: #0b1220;
+  border-radius: 15px;
+  padding: 30px 15px;
+  text-align: center;
+  transition: .2s;
+}
+
+.upload-zone.drag-active {
+  border-color: #8b5cf6;
+  background: #211a3e;
+}
+
+.upload-zone h3 {
+  margin: 10px 0 5px;
+}
+
+.media-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #151e31;
+  border: 1px solid #253149;
+  border-radius: 10px;
+  padding: 11px;
+  margin-top: 8px;
+  overflow-wrap: anywhere;
+}
+
+.media-item small {
+  color: #98a4bc;
+}
+
+.upload-progress {
+  width: 100%;
+  height: 7px;
+  background: #253149;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.upload-progress div {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg,#7548e8,#477cf4);
+}
+
+@media(max-width:560px) {
+  .upload-zone {
+    padding: 22px 10px;
+  }
+  .upload-panel .control-row button {
+    flex: 1 1 100%;
+  }
+  .media-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+ }
 </style>
 </head>
 <body>
@@ -40,7 +106,48 @@ header{height:68px;display:flex;align-items:center;justify-content:space-between
 <section id="editor" class="page hidden">
  <div class="page-head"><div><div class="eyebrow">Studio / Editor</div><h1>Video editor</h1><p class="sub">Upload a clip, make quick adjustments and export a browser-rendered preview.</p></div><span class="badge">Local processing</span></div>
  <div class="workspace">
-  <div class="card"><div class="preview" id="preview"><div class="placeholder">▣<br><strong>Upload a video to begin</strong><br><small>MP4, WebM or MOV supported by your browser</small></div></div>
+  <div class="card">
+
+  <div class="upload-panel">
+    <h3>Import media</h3>
+    <p class="muted">Choose files from your device or CREATOR STUDIO Cloud.</p>
+
+    <input
+      type="file"
+      id="mediaPicker"
+      accept="video/*,audio/*,image/*"
+      multiple
+      hidden
+    >
+
+    <div id="uploadDropZone" class="upload-zone">
+      <div style="font-size:38px">☁</div>
+      <h3>Drag and drop your media</h3>
+      <p class="muted">Or select files from your device</p>
+      <button class="primary" onclick="openMediaPicker()">
+        Browse files
+      </button>
+      <p class="muted">Videos · Audio · Images</p>
+    </div>
+
+    <div class="control-row">
+      <button onclick="openMediaPicker()">＋ Add media</button>
+      <button onclick="loadCloudMedia()">☁ Import from cloud</button>
+      <button class="primary" onclick="uploadMediaToCloud()">Upload to cloud</button>
+    </div>
+
+    <div id="uploadStatus" class="notice"></div>
+    <div id="mediaQueue"></div>
+    <div id="cloudMediaList"></div>
+  </div>
+
+  <div class="preview" id="preview">
+    <div class="placeholder">
+      ▣<br>
+      <strong>Upload a video to begin</strong><br>
+      <small>MP4, WebM or MOV supported by your browser</small>
+    </div>
+  </div>
    <div class="control-row"><button onclick="video.play()">▶ Play</button><button onclick="video.pause()">Ⅱ Pause</button><button onclick="video.currentTime=0">↺ Restart</button><span class="muted" id="timeLabel">00:00 / 00:00</span></div>
    <div class="field"><label>Trim start: <span id="startVal">0.0</span>s</label><input id="trimStart" class="range" type="range" min="0" max="0" step=".1" value="0"></div>
    <div class="field"><label>Trim end: <span id="endVal">0.0</span>s</label><input id="trimEnd" class="range" type="range" min="0" max="0" step=".1" value="0"></div>
@@ -464,4 +571,270 @@ if (window.creatorStudioSupabase) {
  });
 }
  </script>
+
+
+      
+
+ </script>
+ <script>
+const mediaPicker = document.getElementById('mediaPicker');
+const mediaQueue = [];
+const uploadBucket = 'creator-projects';
+
+function openMediaPicker() {
+  mediaPicker.click();
+}
+
+function formatSize(bytes) {
+  return (bytes / 1048576).toFixed(2) + ' MB';
+}
+
+function addMediaFiles(files) {
+  for (const file of files) {
+    if (!file.type.startsWith('video/') &&
+        !file.type.startsWith('audio/') &&
+        !file.type.startsWith('image/')) {
+      toast('Unsupported file: ' + file.name);
+      continue;
+    }
+
+    mediaQueue.push({
+      file,
+      status: 'Ready'
+    });
+  }
+
+  renderMediaQueue();
+
+  const firstVideo = mediaQueue.find(
+    item => item.file.type.startsWith('video/')
+  );
+
+  if (firstVideo && !video) {
+    loadVideo(firstVideo.file);
+  }
+}
+
+mediaPicker.addEventListener('change', event => {
+  addMediaFiles(event.target.files);
+  event.target.value = '';
+});
+
+function renderMediaQueue() {
+  const container = document.getElementById('mediaQueue');
+  container.replaceChildren();
+
+  mediaQueue.forEach((item, index) => {
+    const card = document.createElement('div');
+    card.className = 'media-item';
+
+    const info = document.createElement('div');
+    const name = document.createElement('b');
+    name.textContent = item.file.name;
+
+    const details = document.createElement('small');
+    details.textContent =
+      formatSize(item.file.size) + ' · ' + item.status;
+
+    info.append(name, document.createElement('br'), details);
+
+    const actions = document.createElement('div');
+
+    if (item.file.type.startsWith('video/')) {
+      const previewButton = document.createElement('button');
+      previewButton.textContent = 'Preview';
+      previewButton.onclick = () => loadVideo(item.file);
+      actions.appendChild(previewButton);
+    }
+
+    const removeButton = document.createElement('button');
+    removeButton.textContent = 'Remove';
+    removeButton.onclick = () => {
+      mediaQueue.splice(index, 1);
+      renderMediaQueue();
+    };
+
+    actions.appendChild(removeButton);
+    card.append(info, actions);
+    container.appendChild(card);
+  });
+}
+
+const dropZone = document.getElementById('uploadDropZone');
+
+dropZone.addEventListener('click', event => {
+  if (event.target.closest('button')) return;
+  openMediaPicker();
+});
+
+dropZone.addEventListener('dragover', event => {
+  event.preventDefault();
+  dropZone.classList.add('drag-active');
+});
+
+dropZone.addEventListener('dragleave', () => {
+  dropZone.classList.remove('drag-active');
+});
+
+dropZone.addEventListener('drop', event => {
+  event.preventDefault();
+  dropZone.classList.remove('drag-active');
+  addMediaFiles(event.dataTransfer.files);
+});
+
+async function uploadMediaToCloud() {
+  const client = window.creatorStudioSupabase;
+  const status = document.getElementById('uploadStatus');
+
+  if (!client || !currentAuthUser) {
+    toast('Please sign in first.');
+    openAuthModal();
+    return;
+  }
+
+  if (!mediaQueue.length) {
+    toast('Select media files first.');
+    return;
+  }
+
+  for (const item of mediaQueue) {
+    if (item.status === 'Uploaded') continue;
+
+    try {
+      status.textContent = 'Uploading ' + item.file.name + '...';
+
+      const safeName = item.file.name.replace(
+        /[^a-zA-Z0-9._-]/g, '_'
+      );
+
+      const path = currentAuthUser.id + '/' +
+        crypto.randomUUID() + '-' + safeName;
+
+      const { error } = await client.storage
+        .from(uploadBucket)
+        .upload(path, item.file, {
+          contentType: item.file.type,
+          upsert: false
+        });
+
+      if (error) throw error;
+
+      item.status = 'Uploaded';
+
+      if (item.file.type.startsWith('video/')) {
+        const { error: dbError } = await client
+          .from('projects')
+          .insert({
+            user_id: currentAuthUser.id,
+            project_name: item.file.name,
+            project_data: {
+              file_path: path,
+              file_name: item.file.name,
+              file_size: item.file.size,
+              duration: null
+            }
+          });
+
+        if (dbError) throw dbError;
+      }
+
+      renderMediaQueue();
+
+    } catch (error) {
+      item.status = 'Failed';
+      renderMediaQueue();
+      status.textContent =
+        'Upload failed: ' + error.message;
+      return;
+    }
+  }
+
+  status.textContent = 'All files uploaded successfully!';
+  toast('Cloud upload completed.');
+  loadCloudMedia();
+}
+
+async function loadCloudMedia() {
+  const client = window.creatorStudioSupabase;
+  const container = document.getElementById('cloudMediaList');
+
+  if (!client || !currentAuthUser) {
+    container.textContent = 'Please sign in to access cloud files.';
+    return;
+  }
+
+  container.textContent = 'Loading cloud files...';
+
+  try {
+    const { data, error } = await client.storage
+      .from(uploadBucket)
+      .list(currentAuthUser.id, {
+        limit: 100,
+        sortBy: { column: 'created_at', order: 'desc' }
+      });
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || !data.length) {
+      container.textContent = 'No cloud files found.';
+      return;
+    }
+
+    const heading = document.createElement('h3');
+    heading.textContent = 'Your cloud media';
+    container.appendChild(heading);
+
+    data.filter(file => file.name).forEach(file => {
+      const path = currentAuthUser.id + '/' + file.name;
+
+      const row = document.createElement('div');
+      row.className = 'media-item';
+
+      const label = document.createElement('span');
+      label.textContent = file.name;
+
+      const button = document.createElement('button');
+      button.textContent = 'Import';
+      button.onclick = () => importCloudMedia(path, file.name);
+
+      row.append(label, button);
+      container.appendChild(row);
+    });
+
+  } catch (error) {
+    container.textContent = 'Cloud error: ' + error.message;
+  }
+}
+
+async function importCloudMedia(path, name) {
+  const client = window.creatorStudioSupabase;
+
+  try {
+    toast('Downloading ' + name + '...');
+
+    const { data, error } = await client.storage
+      .from(uploadBucket)
+      .download(path);
+
+    if (error) throw error;
+
+    const file = new File([data], name, {
+      type: data.type || 'video/mp4'
+    });
+
+    if (file.type.startsWith('video/')) {
+      loadVideo(file);
+      showPage('editor');
+      toast('Video imported successfully.');
+    } else {
+      toast('This file is stored in cloud but is not a video.');
+    }
+
+  } catch (error) {
+    toast('Import failed: ' + error.message);
+  }
+}
+</script>
 </body></html>
