@@ -262,7 +262,73 @@ function setAspect(){if(video){let a=$('aspect').value;video.style.aspectRatio=a
 function applyFilters(){if(!video)return;let b=$('brightness').value,c=$('contrast').value;video.style.filter=`brightness(${b}%) contrast(${c}%)`;$('brightVal').textContent=b+'%';$('contrastVal').textContent=c+'%'}
 function updateOverlay(){let t=$('overlayText').value,el=document.querySelector('.caption-preview');if(!el){el=document.createElement('div');el.className='caption-preview';$('preview').appendChild(el)}el.innerHTML=t?'<span>'+escapeHtml(t)+'</span>':'';el.style.fontSize=$('overlaySize').value+'px';el.style.background=$('captionStyle').value==='boxed'?'#0008':'transparent';el.style.color=$('captionStyle').value==='clean'?'#fff':'#ffe66d';}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function loadVideo(file){if(!file)return;if(!file.type.startsWith('video/')){toast('Please choose a video file.');return}if(videoUrl)URL.revokeObjectURL(videoUrl);videoFile=file;videoUrl=URL.createObjectURL(file);$('preview').innerHTML='<video id="video" playsinline controls></video><div class="caption-preview"></div>';video=$('video');video.src=videoUrl;video.onloadedmetadata=()=>{let d=video.duration;$('trimStart').max=d;$('trimEnd').max=d;$('trimEnd').value=d;$('trimEnd').step='.1';$('startVal').textContent='0.0';$('endVal').textContent=d.toFixed(1);$('exportBtn').disabled=false;$('downloadBtn').disabled=false;setAspect();updateOverlay();$('projectInfo').innerHTML='<b>'+escapeHtml(file.name)+'</b><br>'+d.toFixed(1)+' seconds · '+(file.size/1048576).toFixed(1)+' MB';};video.ontimeupdate=()=>{$('timeLabel').textContent=fmt(video.currentTime)+' / '+fmt(video.duration||0);if(video.currentTime>=+$('trimEnd').value&& !video.paused){video.pause()}};applyFilters();toast('Video loaded successfully.') }
+
+function loadVideo(file, remoteUrl = null) {
+  if (!file) return;
+
+  if (!remoteUrl && !file.type.startsWith('video/')) {
+    toast('Please choose a video file.');
+    return;
+  }
+
+  if (videoUrl && videoUrl.startsWith('blob:')) {
+    URL.revokeObjectURL(videoUrl);
+  }
+
+  videoFile = remoteUrl ? null : file;
+
+  videoUrl = remoteUrl || URL.createObjectURL(file);
+
+  $('preview').innerHTML =
+    '<video id="video" playsinline controls></video>' +
+    '<div class="caption-preview"></div>';
+
+  video = $('video');
+  video.src = videoUrl;
+
+  video.onloadedmetadata = () => {
+    let d = video.duration;
+
+    $('trimStart').max = d;
+    $('trimEnd').max = d;
+    $('trimEnd').value = d;
+    $('trimEnd').step = '.1';
+
+    $('startVal').textContent = '0.0';
+    $('endVal').textContent = d.toFixed(1);
+
+    $('exportBtn').disabled = false;
+    $('downloadBtn').disabled = false;
+
+    setAspect();
+    updateOverlay();
+
+    $('projectInfo').innerHTML =
+      '<b>' + escapeHtml(file.name) + '</b><br>' +
+      d.toFixed(1) + ' seconds · ' +
+      (file.size ? (file.size / 1048576).toFixed(1) + ' MB' : 'Cloud video');
+
+    toast('Video loaded successfully.');
+  };
+
+  video.ontimeupdate = () => {
+    $('timeLabel').textContent =
+      fmt(video.currentTime) + ' / ' + fmt(video.duration || 0);
+
+    if (
+      video.currentTime >= +$('trimEnd').value &&
+      !video.paused
+    ) {
+      video.pause();
+    }
+  };
+
+  video.onerror = () => {
+    toast('Unable to load this video.');
+  };
+
+  applyFilters();
+}
 function fmt(s){return Math.floor(s/60).toString().padStart(2,'0')+':'+Math.floor(s%60).toString().padStart(2,'0')}
 $('trimStart').addEventListener('input',e=>{$('startVal').textContent=(+e.target.value).toFixed(1);if(video&&video.currentTime<+e.target.value)video.currentTime=+e.target.value});
 $('trimEnd').addEventListener('input',e=>{$('endVal').textContent=(+e.target.value).toFixed(1)});
