@@ -1202,6 +1202,12 @@ async function importCloudMedia(path, name) {
       <h3>01 / Upload your media</h3>
       <label class="ac-upload" for="acFile">
         <div class="ac-upload-icon">⇧</div>
+
+<div id="acVideoPreview" style="display:none;margin-top:15px;background:#090910;border:1px solid #343348;border-radius:13px;padding:10px">
+  <video id="acVideo" controls playsinline style="width:100%;max-height:300px;display:block;border-radius:9px;background:#000"></video>
+  <p id="acVideoInfo" style="color:#aaa;font-size:12px;margin:10px 2px 2px"></p>
+</div>
+
         <strong id="acFileName">Drop your video or audio here</strong>
         <small>Tap to browse files<br>MP4, MOV, WEBM, MP3, WAV</small>
         <input id="acFile" type="file" accept="video/*,audio/*">
@@ -1263,14 +1269,43 @@ async function importCloudMedia(path, name) {
   const preview = document.getElementById('acPreview');
   const download = document.getElementById('acDownload');
 
-  fileInput.addEventListener('change', () => {
-    const file = fileInput.files[0];
-    fileName.textContent = file ? file.name : 'Drop your video or audio here';
-    generate.disabled = !file;
-    status.textContent = file
-      ? 'Media selected. Transcription engine will be connected next.'
-      : 'Choose a file to get started.';
-  });
+  
+let acVideoUrl = null;
+
+fileInput.addEventListener('change', () => {
+  const file = fileInput.files[0];
+
+  fileName.textContent = file ? file.name : 'Drop your video or audio here';
+  generate.disabled = !file;
+
+  const previewBox = document.getElementById('acVideoPreview');
+  const video = document.getElementById('acVideo');
+  const info = document.getElementById('acVideoInfo');
+
+  if (acVideoUrl) URL.revokeObjectURL(acVideoUrl);
+  acVideoUrl = null;
+  video.pause();
+  video.removeAttribute('src');
+  video.load();
+
+  if (!file) {
+    previewBox.style.display = 'none';
+    status.textContent = 'Choose a file to get started.';
+    return;
+  }
+
+  if (file.type.startsWith('video/')) {
+    acVideoUrl = URL.createObjectURL(file);
+    video.src = acVideoUrl;
+    previewBox.style.display = 'block';
+    info.textContent = file.name + ' · ' +
+      (file.size / (1024 * 1024)).toFixed(1) + ' MB';
+    status.textContent = 'Video loaded successfully. Preview it below.';
+  } else {
+    previewBox.style.display = 'none';
+    status.textContent = 'Audio selected successfully.';
+  }
+});
 
   text.addEventListener('input', () => {
     const words = text.value.trim().split(/\s+/).filter(Boolean);
