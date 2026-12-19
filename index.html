@@ -1072,36 +1072,236 @@ async function importCloudMedia(path, name) {
 }
 </script>
 
-<section id="autoCaptions" style="max-width:1000px;margin:30px auto;padding:20px;background:#171725;color:white;border:1px solid #34344a;border-radius:16px;font-family:Arial,sans-serif">
-  <h2 style="margin-top:0">✨ AI Auto Captions</h2>
-  <p style="color:#aaa">Generate subtitles for your videos and audio.</p>
+<style>
+#autoCaptions {
+  --ac-purple: #985cff;
+  --ac-bg: #0b0b13;
+  --ac-panel: #151521;
+  --ac-border: #29293b;
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 26px;
+  color: #f7f5ff;
+  background: var(--ac-bg);
+  border: 1px solid var(--ac-border);
+  border-radius: 22px;
+  font-family: Inter, Arial, sans-serif;
+  box-sizing: border-box;
+}
+#autoCaptions * { box-sizing: border-box; }
+#autoCaptions .ac-header {
+  display:flex; align-items:center; justify-content:space-between;
+  gap:15px; flex-wrap:wrap; margin-bottom:25px;
+}
+#autoCaptions .ac-brand {display:flex;align-items:center;gap:12px}
+#autoCaptions .ac-logo {
+  width:44px;height:44px;display:grid;place-items:center;
+  border-radius:13px;background:linear-gradient(135deg,#a855f7,#6336df);
+  font-size:22px;box-shadow:0 5px 24px #8b45ff55;
+}
+#autoCaptions h2 {font-size:23px;margin:0 0 5px}
+#autoCaptions .ac-sub {color:#9997ad;font-size:13px;margin:0}
+#autoCaptions .ac-tag {
+  color:#c9aaff;background:#291a42;border:1px solid #51347d;
+  padding:7px 12px;border-radius:30px;font-size:11px;font-weight:700;
+}
+#autoCaptions .ac-workspace {
+  display:grid;grid-template-columns:1.15fr .85fr;gap:18px;
+}
+#autoCaptions .ac-card {
+  background:var(--ac-panel);border:1px solid var(--ac-border);
+  border-radius:17px;padding:20px;min-width:0;
+}
+#autoCaptions .ac-card h3 {font-size:15px;margin:0 0 17px}
+#autoCaptions .ac-upload {
+  min-height:190px;border:1.5px dashed #6542a0;border-radius:15px;
+  background:linear-gradient(145deg,#211632,#151521 75%);
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:22px;cursor:pointer;
+}
+#autoCaptions .ac-upload:active {border-color:#c29aff}
+#autoCaptions .ac-upload-icon {
+  width:55px;height:55px;display:grid;place-items:center;
+  border-radius:17px;background:#38235a;font-size:27px;margin-bottom:13px;
+}
+#autoCaptions .ac-upload strong {font-size:14px}
+#autoCaptions .ac-upload small {color:#9997ad;margin-top:8px;line-height:1.6}
+#autoCaptions .ac-upload input {display:none}
+#autoCaptions .ac-field {margin-top:19px}
+#autoCaptions .ac-field label {
+  display:block;font-size:12px;color:#c6c2d5;margin-bottom:9px;
+}
+#autoCaptions select,#autoCaptions textarea {
+  width:100%;padding:12px;background:#10101a;color:#fff;
+  border:1px solid #343348;border-radius:10px;font:inherit;
+}
+#autoCaptions select:focus,#autoCaptions textarea:focus {
+  outline:1px solid var(--ac-purple);
+}
+#autoCaptions .ac-primary {
+  width:100%;padding:14px;margin-top:19px;border:0;border-radius:11px;
+  color:white;font-weight:700;font-size:14px;cursor:pointer;
+  background:linear-gradient(100deg,#914dff,#6736dc);
+  box-shadow:0 7px 22px #8246e833;
+}
+#autoCaptions .ac-primary:disabled {
+  opacity:.45;cursor:not-allowed;box-shadow:none;
+}
+#autoCaptions .ac-secondary {
+  width:100%;padding:12px;margin-top:12px;border:1px solid #39374d;
+  border-radius:10px;color:#e8e1ff;background:#222033;font-weight:600;
+}
+#autoCaptions .ac-status {
+  display:flex;align-items:center;gap:9px;color:#aaa6bc;
+  font-size:12px;margin-top:15px;line-height:1.5;
+}
+#autoCaptions .ac-dot {
+  width:8px;height:8px;border-radius:50%;background:#9b65ff;flex:none;
+}
+#autoCaptions .ac-preview {
+  min-height:190px;border:1px solid #29283a;border-radius:13px;
+  background:radial-gradient(ellipse at center,#292039,#101019 75%);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;text-align:center;
+}
+#autoCaptions .ac-preview-text {
+  font-size:21px;font-weight:800;line-height:1.4;
+  text-shadow:0 3px 12px #000;max-width:100%;overflow-wrap:anywhere;
+}
+#autoCaptions .ac-preview-text span {color:#c18aff}
+#autoCaptions .ac-empty {color:#858196;font-size:12px}
+#autoCaptions .ac-results {margin-top:18px}
+#autoCaptions .ac-results textarea {min-height:145px;resize:vertical;line-height:1.6}
+#autoCaptions .ac-footer {
+  margin-top:19px;padding-top:15px;border-top:1px solid #29283a;
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  color:#817d92;font-size:11px;
+}
+@media(max-width:700px) {
+  #autoCaptions {margin:15px 8px;padding:16px;border-radius:17px}
+  #autoCaptions .ac-workspace {grid-template-columns:1fr}
+  #autoCaptions h2 {font-size:20px}
+  #autoCaptions .ac-card {padding:15px}
+}
+</style>
 
-  <label for="acFile" style="display:block;margin:18px 0 8px">Upload video or audio</label>
-  <input id="acFile" type="file" accept="video/*,audio/*" style="width:100%;padding:12px;background:#252538;color:white;border-radius:8px;box-sizing:border-box">
-
-  <div style="margin-top:16px">
-    <label for="acLanguage">Subtitle language</label>
-    <select id="acLanguage" style="display:block;width:100%;padding:12px;margin-top:8px;background:#252538;color:white;border:1px solid #444;border-radius:8px">
-      <option value="auto">Auto detect</option>
-      <option value="english">English</option>
-      <option value="hindi">Hindi</option>
-    </select>
+<section id="autoCaptions">
+  <div class="ac-header">
+    <div class="ac-brand">
+      <div class="ac-logo">✦</div>
+      <div>
+        <h2>AI Auto Captions</h2>
+        <p class="ac-sub">Turn speech into subtitles in seconds.</p>
+      </div>
+    </div>
+    <span class="ac-tag">✦ CREATOR AI STUDIO</span>
   </div>
 
-  <button id="acGenerate" disabled style="width:100%;padding:14px;margin-top:18px;background:#8055ff;color:white;border:0;border-radius:9px;font-weight:bold;font-size:15px">
-    Generate Captions
-  </button>
+  <div class="ac-workspace">
+    <div class="ac-card">
+      <h3>01 / Upload your media</h3>
+      <label class="ac-upload" for="acFile">
+        <div class="ac-upload-icon">⇧</div>
+        <strong id="acFileName">Drop your video or audio here</strong>
+        <small>Tap to browse files<br>MP4, MOV, WEBM, MP3, WAV</small>
+        <input id="acFile" type="file" accept="video/*,audio/*">
+      </label>
 
-  <p id="acStatus" style="color:#bbb;margin-top:14px">Choose a file to get started.</p>
+      <div class="ac-field">
+        <label for="acLanguage">SUBTITLE LANGUAGE</label>
+        <select id="acLanguage">
+          <option value="auto">Auto detect language</option>
+          <option value="english">English</option>
+          <option value="hindi">Hindi</option>
+        </select>
+      </div>
 
-  <div id="acResults" style="margin-top:18px">
-    <label for="acText">Generated subtitles</label>
-    <textarea id="acText" rows="8" placeholder="Your generated subtitles will appear here..." style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:12px;background:#10101b;color:white;border:1px solid #444;border-radius:8px;resize:vertical"></textarea>
+      <button class="ac-primary" id="acGenerate" disabled>
+        ✦ Generate AI Captions
+      </button>
+
+      <div class="ac-status">
+        <span class="ac-dot"></span>
+        <span id="acStatus">Choose a file to get started.</span>
+      </div>
+    </div>
+
+    <div class="ac-card">
+      <h3>02 / Caption preview</h3>
+      <div class="ac-preview">
+        <div class="ac-preview-text" id="acPreview">
+          Your captions will<br><span>appear here.</span>
+        </div>
+      </div>
+
+      <div class="ac-results">
+        <label for="acText" style="display:block;font-size:12px;color:#c6c2d5;margin-bottom:9px">
+          GENERATED TRANSCRIPT
+        </label>
+        <textarea id="acText" placeholder="Your generated transcript will appear here..."></textarea>
+      </div>
+
+      <button class="ac-secondary" id="acDownload" disabled>
+        ↓ Download transcript (.txt)
+      </button>
+    </div>
   </div>
 
-  <button id="acDownload" disabled style="width:100%;padding:12px;margin-top:12px;background:#292943;color:white;border:1px solid #555;border-radius:9px">
-    Download subtitles (.txt)
-  </button>
+  <div class="ac-footer">
+    <span>CREATOR STUDIO · VIDEO WORKSPACE</span>
+    <span>Designed for desktop & mobile</span>
+  </div>
 </section>
+
+<script>
+(() => {
+  const fileInput = document.getElementById('acFile');
+  const fileName = document.getElementById('acFileName');
+  const generate = document.getElementById('acGenerate');
+  const status = document.getElementById('acStatus');
+  const text = document.getElementById('acText');
+  const preview = document.getElementById('acPreview');
+  const download = document.getElementById('acDownload');
+
+  fileInput.addEventListener('change', () => {
+    const file = fileInput.files[0];
+    fileName.textContent = file ? file.name : 'Drop your video or audio here';
+    generate.disabled = !file;
+    status.textContent = file
+      ? 'Media selected. Transcription engine will be connected next.'
+      : 'Choose a file to get started.';
+  });
+
+  text.addEventListener('input', () => {
+    const words = text.value.trim().split(/\s+/).filter(Boolean);
+    preview.textContent = '';
+    if (!words.length) {
+      preview.innerHTML = 'Your captions will<br><span>appear here.</span>';
+      return;
+    }
+    const first = document.createElement('span');
+    first.textContent = words.slice(0, 4).join(' ');
+    preview.appendChild(first);
+    if (words.length > 4) {
+      preview.appendChild(document.createTextNode(' ' + words.slice(4, 8).join(' ')));
+    }
+    download.disabled = !text.value.trim();
+  });
+
+  generate.addEventListener('click', () => {
+    status.textContent = 'The AI transcription engine has not been connected yet.';
+  });
+
+  download.addEventListener('click', () => {
+    const blob = new Blob([text.value], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'creator-studio-captions.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+})();
+</script>
 
 </body></html>
