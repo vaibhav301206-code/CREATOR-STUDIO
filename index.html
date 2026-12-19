@@ -1261,81 +1261,423 @@ async function importCloudMedia(path, name) {
 
 <script>
 (() => {
-  const fileInput = document.getElementById('acFile');
-  const fileName = document.getElementById('acFileName');
-  const generate = document.getElementById('acGenerate');
-  const status = document.getElementById('acStatus');
-  const text = document.getElementById('acText');
-  const preview = document.getElementById('acPreview');
-  const download = document.getElementById('acDownload');
+  const $ = id => document.getElementById(id);
 
-  
-let acVideoUrl = null;
+  const fileInput = $('acFile');
+  const fileName = $('acFileName');
+  const generate = $('acGenerate');
+  const status = $('acStatus');
+  const textBox = $('acText');
+  const preview = $('acPreview');
+  const download = $('acDownload');
 
-fileInput.addEventListener('change', () => {
-  const file = fileInput.files[0];
+  let selectedFile = null;
+  let subtitleCues = [];
+  let transcriber = null;
+  let modelPromise = null;
 
-  fileName.textContent = file ? file.name : 'Drop your video or audio here';
-  generate.disabled = !file;
-
-  const previewBox = document.getElementById('acVideoPreview');
-  const video = document.getElementById('acVideo');
-  const info = document.getElementById('acVideoInfo');
-
-  if (acVideoUrl) URL.revokeObjectURL(acVideoUrl);
-  acVideoUrl = null;
-  video.pause();
-  video.removeAttribute('src');
-  video.load();
-
-  if (!file) {
-    previewBox.style.display = 'none';
-    status.textContent = 'Choose a file to get started.';
-    return;
+  function setStatus(message) {
+    status.textContent = message;
   }
 
-  if (file.type.startsWith('video/')) {
-    acVideoUrl = URL.createObjectURL(file);
-    video.src = acVideoUrl;
-    previewBox.style.display = 'block';
-    info.textContent = file.name + ' · ' +
-      (file.size / (1024 * 1024)).toFixed(1) + ' MB';
-    status.textContent = 'Video loaded successfully. Preview it below.';
-  } else {
-    previewBox.style.display = 'none';
-    status.textContent = 'Audio selected successfully.';
-  }
-});
+  function formatTime(seconds) {
+    const value = Math.max(0, seconds || 0);
+    const hours = Math.floor(value / 3600);
+    const minutes = Math.floor((value % 3600) / 60);
+    const secs = Math.floor(value % 60);
+    const milliseconds = Math.floor((value % 1) * 1000);
 
-  text.addEventListener('input', () => {
-    const words = text.value.trim().split(/\s+/).filter(Boolean);
+    return (
+      String(hours).padStart(2, '0') + ':' +
+      String(minutes).padStart(2, '0') + ':' +
+      String(secs).padStart(2, '0') + ',' +
+      String(milliseconds).padStart(3, '0')
+    );
+  }
+
+  function updatePreview() {
+    const words = textBox.value.trim().split(/\s+/).filter(Boolean);
+
     preview.textContent = '';
+
     if (!words.length) {
-      preview.innerHTML = 'Your captions will<br><span>appear here.</span>';
+      preview.textContent = 'Your captions will appear here.';
       return;
     }
+
     const first = document.createElement('span');
     first.textContent = words.slice(0, 4).join(' ');
     preview.appendChild(first);
+
     if (words.length > 4) {
-      preview.appendChild(document.createTextNode(' ' + words.slice(4, 8).join(' ')));
+      preview.appendChild(
+        document.createTextNode(' ' + words.slice(4, 8).join(' '))
+      );
     }
-    download.disabled = !text.value.trim();
+  }
+
+  function makeSRT(cues) {
+    return cues.map((cue, index) => {
+      return (
+        (index + 1) + '\n' +
+        formatTime(cue.start) + ' --> ' +
+        formatTime(cue.end) + '\n' +
+        cue.text.trim()
+      );
+    }).join('\n\n');
+  }
+
+  async function loadWhisper() {
+    if (transcriber) return transcriber;
+    if (modelPromise) return modelPromise;
+
+    modelPromise = (async () => {
+      setStatus('Downloading AI transcription engine. First download may take time...');
+
+      const { pipeline, env } = await import(
+        'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2'
+      );
+
+      env.allowLocalModels = false;
+      env.useBrowserCache = true;
+
+      transcriber = await pipeline(
+        'automatic-speech-recognition',
+        'onnx-community/whisper-tiny',
+        {
+          device: 'wasm',
+          dtype: 'q8',
+          progress_callback: progress => {
+            if (progress.status === 'progress' &&
+                typeof progress.progress === 'number') {
+              setStatus(
+                'Downloading AI model: ' +
+                Math.round(progress.progress) + '%'
+              );
+            }
+          }
+        }
+      );
+
+      return transcriber;
+    })();
+
+    try {
+      return await modelPromise;
+    } catch (error) {
+      modelPromise = null;
+      transcriber = null;
+      throw error;
+    }
+  }
+
+  async function extractVideoAudio(file) {
+    setStatus('Preparing video audio. Please keep this tab open...');
+
+    const video = document.createElement('video');
+    const url = URL.createObjectURL(file);
+
+    video.preload = 'auto';
+    video.playsInline = true;
+    video.volume = 0;
+    video.src = url;
+
+    try {
+      await new Promise((resolve, reject) => {
+        video.onloadedmetadata = resolve;
+        video.onerror = () => reject(
+          new Error('Your browser could not open this video.')
+        );
+      });
+
+      const capture = video.captureStream || video.mozCaptureStream;
+
+      if (!capture) {
+        throw new Error(
+          'Video audio extraction is not supported in this browser. Please upload the audio separately.'
+        );
+      }
+
+      const stream = capture.call(video);
+      const audioTrack = stream.getAudioTracks()[0];
+
+      if (!audioTrack) {
+        throw new Error(
+          'No audio track found. Please check the video or upload an audio file.'
+        );
+      }
+
+      const audioStream = new MediaStream([audioTrack]);
+
+      if (!window.MediaRecorder) {
+        throw new Error('Your browser does not support audio recording.');
+      }
+
+      let mimeType = '';
+
+      if (MediaRecorder.isTypeSupported('audio/webm;codecs=opus')) {
+        mimeType = 'audio/webm;codecs=opus';
+      } else if (MediaRecorder.isTypeSupported('audio/webm')) {
+        mimeType = 'audio/webm';
+      }
+
+      const recorder = new MediaRecorder(
+        audioStream,
+        mimeType ? { mimeType } : {}
+      );
+
+      const chunks = [];
+
+      const recording = new Promise((resolve, reject) => {
+        recorder.ondataavailable = event => {
+          if (event.data && event.data.size) chunks.push(event.data);
+        };
+
+        recorder.onerror = () => reject(
+          new Error('Could not extract audio from the video.')
+        );
+
+        recorder.onstop = () => resolve(
+          new Blob(chunks, { type: recorder.mimeType || 'audio/webm' })
+        );
+      });
+
+      video.currentTime = 0;
+      recorder.start();
+
+      try {
+        await video.play();
+      } catch (error) {
+        recorder.stop();
+        throw new Error(
+          'Could not play the video for audio extraction. Try uploading its audio separately.'
+        );
+      }
+
+      await new Promise(resolve => {
+        video.onended = resolve;
+      });
+
+      if (recorder.state !== 'inactive') recorder.stop();
+
+      const audioBlob = await recording;
+      audioTrack.stop();
+
+      return audioBlob;
+    } finally {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+      URL.revokeObjectURL(url);
+    }
+  }
+
+  async function audioToFloat32(blob) {
+    setStatus('Decoding audio...');
+
+    const AudioContextClass =
+      window.AudioContext || window.webkitAudioContext;
+
+    if (!AudioContextClass) {
+      throw new Error('Your browser does not support audio processing.');
+    }
+
+    const context = new AudioContextClass();
+
+    try {
+      const buffer = await context.decodeAudioData(
+        await blob.arrayBuffer()
+      );
+
+      const sampleRate = 16000;
+      const frameCount = Math.ceil(buffer.duration * sampleRate);
+
+      const offline = new OfflineAudioContext(
+        1,
+        frameCount,
+        sampleRate
+      );
+
+      const source = offline.createBufferSource();
+      source.buffer = buffer;
+      source.connect(offline.destination);
+      source.start(0);
+
+      const rendered = await offline.startRendering();
+
+      return {
+        audio: rendered.getChannelData(0),
+        duration: buffer.duration
+      };
+    } finally {
+      await context.close();
+    }
+  }
+
+  function getCues(result, duration) {
+    if (result.chunks && result.chunks.length) {
+      return result.chunks
+        .filter(chunk => chunk.text && chunk.text.trim())
+        .map((chunk, index, all) => {
+          const timestamp = chunk.timestamp || [null, null];
+
+          const start = Number.isFinite(timestamp[0])
+            ? timestamp[0]
+            : (index === 0 ? 0 : all[index - 1].timestamp?.[1] || 0);
+
+          const end = Number.isFinite(timestamp[1])
+            ? timestamp[1]
+            : Math.min(duration, start + 4);
+
+          return {
+            start,
+            end: Math.max(start + 0.1, end),
+            text: chunk.text.trim()
+          };
+        });
+    }
+
+    if (result.text && result.text.trim()) {
+      return [{
+        start: 0,
+        end: duration,
+        text: result.text.trim()
+      }];
+    }
+
+    return [];
+  }
+
+  fileInput.addEventListener('change', () => {
+    selectedFile = fileInput.files[0] || null;
+
+    fileName.textContent = selectedFile
+      ? selectedFile.name
+      : 'Drop your video or audio here';
+
+    generate.disabled = !selectedFile;
+    subtitleCues = [];
+    textBox.value = '';
+    download.disabled = true;
+    updatePreview();
+
+    setStatus(
+      selectedFile
+        ? 'Media selected. Ready to generate captions.'
+        : 'Choose a file to get started.'
+    );
+
+    if ($('acVideoPreview')) {
+      const videoBox = $('acVideoPreview');
+      const video = $('acVideo');
+
+      if (selectedFile.type.startsWith('video/')) {
+        const oldUrl = video.dataset.objectUrl;
+        if (oldUrl) URL.revokeObjectURL(oldUrl);
+
+        const videoUrl = URL.createObjectURL(selectedFile);
+        video.dataset.objectUrl = videoUrl;
+        video.src = videoUrl;
+        videoBox.style.display = 'block';
+
+        if ($('acVideoInfo')) {
+          $('acVideoInfo').textContent = selectedFile.name;
+        }
+      } else {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+        videoBox.style.display = 'none';
+      }
+    }
   });
 
-  generate.addEventListener('click', () => {
-    status.textContent = 'The AI transcription engine has not been connected yet.';
+  textBox.addEventListener('input', () => {
+    updatePreview();
+    download.disabled = !textBox.value.trim();
+  });
+
+  generate.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    generate.disabled = true;
+    download.disabled = true;
+    textBox.value = '';
+    subtitleCues = [];
+
+    try {
+      let audioBlob = selectedFile;
+
+      if (selectedFile.type.startsWith('video/')) {
+        audioBlob = await extractVideoAudio(selectedFile);
+      }
+
+      if (!audioBlob || !audioBlob.size) {
+        throw new Error('No usable audio was found.');
+      }
+
+      const { audio, duration } = await audioToFloat32(audioBlob);
+
+      const ai = await loadWhisper();
+
+      setStatus('AI is listening and generating subtitles...');
+
+      const language = $('acLanguage').value;
+
+      const options = {
+        return_timestamps: true,
+        chunk_length_s: 30,
+        stride_length_s: 5,
+        task: 'transcribe'
+      };
+
+      if (language !== 'auto') {
+        options.language = language;
+      }
+
+      const result = await ai(audio, options);
+
+      subtitleCues = getCues(result, duration);
+
+      if (!subtitleCues.length) {
+        throw new Error('No speech could be transcribed from this file.');
+      }
+
+      textBox.value = makeSRT(subtitleCues);
+      updatePreview();
+
+      download.disabled = false;
+
+      setStatus(
+        'Captions generated successfully! ' +
+        subtitleCues.length + ' subtitle segments created.'
+      );
+    } catch (error) {
+      console.error('CREATOR STUDIO transcription error:', error);
+      setStatus('Error: ' + (error.message || 'Transcription failed.'));
+    } finally {
+      generate.disabled = !selectedFile;
+    }
   });
 
   download.addEventListener('click', () => {
-    const blob = new Blob([text.value], {type:'text/plain;charset=utf-8'});
+    if (!textBox.value.trim()) return;
+
+    const blob = new Blob(
+      [textBox.value],
+      { type: 'text/plain;charset=utf-8' }
+    );
+
     const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'creator-studio-captions.txt';
-    a.click();
-    URL.revokeObjectURL(url);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = 'creator-studio-subtitles.srt';
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
+
 })();
 </script>
 
